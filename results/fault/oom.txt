@@ -1,0 +1,19 @@
+     99%  221.74ms
+Requests/sec:    209.22
+batch memory.events:
+low 0
+high 0
+max 4291
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+api memory.events:
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+

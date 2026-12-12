@@ -112,6 +112,10 @@ python scripts/analyze.py                     # results/report.html + results/su
 | `scripts/strace-request.sh` | Bir isteğin system call izi → `results/strace/` |
 | `sudo a11-restore` (Server1) | Server2'deki son yedekten Redis verisini geri yükler |
 | `scripts/win-client-test.ps1` (Client2) | tracert, ping, firewall, .NET ile yük testi |
+| `scripts/fault-test.sh` | Hata altında deneme: api `kill -9` (5,2 sn kesinti, systemd geri getirir), komşuya bellek sınırı (OOM yalnız komşunun cgroup'unda), Router bağlantısı 5 sn kapalı → `results/fault/` |
+
+Rapor: `scripts/build-report.py <şablon.docx> <çıktı.docx>` ders şablonunu `results/runs.csv`'den
+hesaplanan sayılarla doldurur; şekiller `docs/` altındadır.
 
 ## Kullanılan hazır yazılım ve kaynaklar
 

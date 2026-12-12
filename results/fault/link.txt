@@ -1,0 +1,4 @@
+enp0s8 down 10:40:42.473
+enp0s8 up 10:40:47.575
+ilk hata -> ilk basari: 6.1 sn
+yoklama: 28 OK, 4 HATA

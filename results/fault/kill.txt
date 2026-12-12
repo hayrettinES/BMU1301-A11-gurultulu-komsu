@@ -1,0 +1,7 @@
+api pid=1405 kill -9 10:38:53.592
+ilk hata -> ilk basari: 5.2 sn
+Dec 12 10:38:54.081650 server1 systemd[1]: api.service: Main process exited, code=exited, status=137/n/a
+Dec 12 10:38:54.308741 server1 systemd[1]: api.service: Failed with result 'exit-code'.
+Dec 12 10:38:56.525533 server1 systemd[1]: api.service: Scheduled restart job, restart counter is at 1.
+Dec 12 10:38:57.364536 server1 systemd[1]: Started api.service - A11 api (kurban servis).
+NRestarts=1

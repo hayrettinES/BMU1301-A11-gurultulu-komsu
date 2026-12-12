@@ -1,0 +1,16 @@
+     99%   37.22ms
+Requests/sec:    809.74
+batch memory.events:
+max 9176
+oom 44
+oom_kill 40
+api memory.events:
+max 0
+oom 0
+oom_kill 0
+active
+activating
+
+Dec 12 10:42:00 server1 kernel: Memory cgroup out of memory: Killed process 2667 (stress-ng-vm) total-vm:2321788kB, anon-rss:279712kB, file-rss:8kB, shmem-rss:16kB, UID:65534 pgtables:636kB oom_score_adj:1000
+Dec 12 10:42:00 server1 kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=runtime,mems_allowed=0,oom_memcg=/a11.slice/a11-batch.slice,task_memcg=/a11.slice/a11-batch.slice/batch.service/libpod-payload-3a5f5461e6404f1a6cda2
+Dec 12 10:42:00 server1 kernel: Memory cgroup out of memory: Killed process 2659 (stress-ng) total-vm:68984kB, anon-rss:1360kB, file-rss:24kB, shmem-rss:24800kB, UID:65534 pgtables:148kB oom_score_adj:0
