@@ -1,0 +1,4 @@
+ts,scenario,state,rep,dur_s,conns,netem,rps,p50_ms,p75_ms,p90_ms,p99_ms,max_ms,errors,api_psi_cpu_pct,api_psi_mem_pct,api_psi_io_pct,api_majfault,api_throttled,batch_cpu_pct,batch_mem_high_events,batch_io_w_MBps,batch_mem_MB,batch_swap_MB
+20261210-131715,none,base,1,15,4,off,1019.04,3.62,4.39,5.65,9.77,26.66,0,21.0,0.0,0.8,0,0,0.0,0,0.0,5,0
+20261210-131810,cpu,noisy,1,15,4,off,940.79,3.83,4.88,6.63,11.62,22.88,0,25.3,0.0,0.8,0,0,39.5,0,0.1,4,0
+20261210-131857,cpu,isolated,1,15,4,off,841.41,4.13,5.47,8.05,203.8,464.57,0,22.0,0.0,2.9,0,0,39.1,0,0.1,4,0

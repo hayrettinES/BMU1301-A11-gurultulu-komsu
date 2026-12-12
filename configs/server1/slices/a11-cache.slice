@@ -1,0 +1,6 @@
+# /etc/systemd/system/a11-cache.slice
+[Unit]
+Description=A11 cache dilimi (Burstable)
+
+[Slice]
+MemoryMax=512M

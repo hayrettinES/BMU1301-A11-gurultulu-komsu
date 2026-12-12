@@ -1,0 +1,23 @@
+# /etc/containers/systemd/batch.container  ->  batch.service
+# "Gece rapor işi" kılığındaki gürültülü komşu. Kubernetes karşılığı: BestEffort
+# Modu /etc/a11/batch.env içindeki MODE belirler: idle | cpu | mem | io
+[Unit]
+Description=A11 batch (gürültülü komşu)
+
+[Container]
+ContainerName=batch
+Image=localhost/a11-batch:latest
+Network=a11.network
+EnvironmentFile=/etc/a11/batch.env
+Volume=/var/lib/a11/scratch:/scratch:Z
+User=65534:65534
+NoNewPrivileges=true
+DropCapability=ALL
+
+[Service]
+Slice=a11-batch.slice
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

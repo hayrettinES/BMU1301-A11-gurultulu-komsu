@@ -1,0 +1,137 @@
+== ısınma (kaydedilmez)
+== tekrar 1/5  cpu/base
+hazır: senaryo=cpu durum=base batch=MODE=idle
+  r1: 1102.64 istek/sn  p50=6.59ms  p99=20.16ms  hata=0 | api PSI cpu=37.4% mem=0.2% io=16.0% | batch cpu=0.0% io=0.0MB/s mem=42MB
+== tekrar 1/5  cpu/noisy
+hazır: senaryo=cpu durum=noisy batch=MODE=cpu
+  r1: 691.95 istek/sn  p50=10.57ms  p99=31.23ms  hata=0 | api PSI cpu=56.2% mem=0.3% io=12.7% | batch cpu=300.9% io=0.0MB/s mem=72MB
+== tekrar 1/5  cpu/isolated
+hazır: senaryo=cpu durum=isolated batch=MODE=cpu
+  r1: 990.20 istek/sn  p50=7.33ms  p99=21.67ms  hata=0 | api PSI cpu=38.0% mem=0.2% io=15.6% | batch cpu=217.1% io=0.0MB/s mem=72MB
+== tekrar 1/5  mem/base
+hazır: senaryo=mem durum=base batch=MODE=idle
+  r1: 1095.60 istek/sn  p50=6.8ms  p99=17.86ms  hata=0 | api PSI cpu=35.7% mem=0.2% io=17.7% | batch cpu=0.0% io=0.0MB/s mem=42MB
+== tekrar 1/5  mem/noisy
+hazır: senaryo=mem durum=noisy batch=MODE=mem
+  r1: 237.50 istek/sn  p50=24.83ms  p99=723.03ms  hata=0 | api PSI cpu=43.6% mem=6.4% io=21.8% | batch cpu=46.7% io=17.6MB/s mem=1571MB
+== tekrar 1/5  mem/isolated
+hazır: senaryo=mem durum=isolated batch=MODE=mem
+  r1: 1114.97 istek/sn  p50=6.47ms  p99=143.32ms  hata=0 | api PSI cpu=39.8% mem=0.0% io=15.4% | batch cpu=14.9% io=2.4MB/s mem=418MB
+== tekrar 1/5  io/base
+hazır: senaryo=io durum=base batch=MODE=idle
+  r1: 1199.21 istek/sn  p50=6.19ms  p99=15.43ms  hata=0 | api PSI cpu=36.6% mem=0.0% io=15.4% | batch cpu=0.0% io=0.0MB/s mem=74MB
+== tekrar 1/5  io/noisy
+hazır: senaryo=io durum=noisy batch=MODE=io
+  r1: 348.84 istek/sn  p50=12.01ms  p99=646.06ms  hata=0 | api PSI cpu=19.1% mem=0.0% io=56.0% | batch cpu=41.1% io=49.8MB/s mem=129MB
+== tekrar 1/5  io/isolated
+hazır: senaryo=io durum=isolated batch=MODE=io
+  r1: 1076.11 istek/sn  p50=6.84ms  p99=16.88ms  hata=0 | api PSI cpu=35.4% mem=0.0% io=15.5% | batch cpu=9.0% io=11.4MB/s mem=129MB
+== tekrar 2/5  cpu/noisy
+hazır: senaryo=cpu durum=noisy batch=MODE=cpu
+  r1: 670.58 istek/sn  p50=10.94ms  p99=33.07ms  hata=0 | api PSI cpu=49.7% mem=0.0% io=10.9% | batch cpu=282.3% io=0.0MB/s mem=132MB
+== tekrar 2/5  cpu/isolated
+hazır: senaryo=cpu durum=isolated batch=MODE=cpu
+  r1: 1071.48 istek/sn  p50=6.88ms  p99=17.47ms  hata=0 | api PSI cpu=34.9% mem=0.1% io=12.6% | batch cpu=197.7% io=0.0MB/s mem=132MB
+== tekrar 2/5  cpu/base
+hazır: senaryo=cpu durum=base batch=MODE=idle
+  r1: 973.08 istek/sn  p50=7.55ms  p99=19.88ms  hata=0 | api PSI cpu=33.1% mem=0.1% io=16.3% | batch cpu=0.0% io=0.0MB/s mem=102MB
+== tekrar 2/5  mem/noisy
+hazır: senaryo=mem durum=noisy batch=MODE=mem
+  r1: 639.10 istek/sn  p50=11.19ms  p99=41.66ms  hata=0 | api PSI cpu=46.8% mem=0.5% io=12.0% | batch cpu=40.2% io=15.8MB/s mem=1752MB
+== tekrar 2/5  mem/isolated
+hazır: senaryo=mem durum=isolated batch=MODE=mem
+  r1: 978.12 istek/sn  p50=7.47ms  p99=20.97ms  hata=0 | api PSI cpu=33.4% mem=0.0% io=16.1% | batch cpu=14.1% io=1.5MB/s mem=417MB
+== tekrar 2/5  mem/base
+hazır: senaryo=mem durum=base batch=MODE=idle
+  r1: 1121.76 istek/sn  p50=6.61ms  p99=15.17ms  hata=0 | api PSI cpu=34.9% mem=0.0% io=14.8% | batch cpu=0.0% io=0.0MB/s mem=75MB
+== tekrar 2/5  io/noisy
+hazır: senaryo=io durum=noisy batch=MODE=io
+  r1: 253.36 istek/sn  p50=13.61ms  p99=766.44ms  hata=0 | api PSI cpu=13.7% mem=0.0% io=65.8% | batch cpu=28.7% io=35.4MB/s mem=129MB
+== tekrar 2/5  io/isolated
+hazır: senaryo=io durum=isolated batch=MODE=io
+  r1: 1090.38 istek/sn  p50=6.77ms  p99=16.09ms  hata=0 | api PSI cpu=35.7% mem=0.0% io=14.7% | batch cpu=7.7% io=10.2MB/s mem=129MB
+== tekrar 2/5  io/base
+hazır: senaryo=io durum=base batch=MODE=idle
+  r1: 1117.00 istek/sn  p50=6.67ms  p99=15.11ms  hata=0 | api PSI cpu=34.7% mem=0.0% io=15.0% | batch cpu=0.0% io=0.0MB/s mem=103MB
+== tekrar 3/5  cpu/isolated
+hazır: senaryo=cpu durum=isolated batch=MODE=cpu
+  r1: 1018.48 istek/sn  p50=7.23ms  p99=17.57ms  hata=0 | api PSI cpu=36.5% mem=0.1% io=12.6% | batch cpu=197.8% io=0.0MB/s mem=132MB
+== tekrar 3/5  cpu/base
+hazır: senaryo=cpu durum=base batch=MODE=idle
+  r1: 1004.44 istek/sn  p50=7.15ms  p99=502.42ms  hata=0 | api PSI cpu=35.9% mem=0.2% io=17.3% | batch cpu=0.0% io=0.0MB/s mem=103MB
+== tekrar 3/5  cpu/noisy
+hazır: senaryo=cpu durum=noisy batch=MODE=cpu
+  r1: 690.60 istek/sn  p50=10.56ms  p99=31.26ms  hata=0 | api PSI cpu=55.2% mem=0.2% io=12.5% | batch cpu=301.1% io=0.0MB/s mem=132MB
+== tekrar 3/5  mem/isolated
+hazır: senaryo=mem durum=isolated batch=MODE=mem
+  r1: 1000.45 istek/sn  p50=7.2ms  p99=224.87ms  hata=0 | api PSI cpu=38.2% mem=0.2% io=17.8% | batch cpu=11.9% io=0.0MB/s mem=418MB
+== tekrar 3/5  mem/base
+hazır: senaryo=mem durum=base batch=MODE=idle
+  r1: 1039.22 istek/sn  p50=7.01ms  p99=19.52ms  hata=0 | api PSI cpu=35.7% mem=0.0% io=17.4% | batch cpu=0.0% io=0.0MB/s mem=75MB
+== tekrar 3/5  mem/noisy
+hazır: senaryo=mem durum=noisy batch=MODE=mem
+  r1: 682.75 istek/sn  p50=10.25ms  p99=138.98ms  hata=0 | api PSI cpu=54.0% mem=0.5% io=13.2% | batch cpu=47.3% io=23.4MB/s mem=1585MB
+== tekrar 3/5  io/isolated
+hazır: senaryo=io durum=isolated batch=MODE=io
+  r1: 1137.50 istek/sn  p50=6.34ms  p99=618.02ms  hata=0 | api PSI cpu=40.1% mem=0.0% io=15.0% | batch cpu=8.7% io=10.7MB/s mem=125MB
+== tekrar 3/5  io/base
+hazır: senaryo=io durum=base batch=MODE=idle
+  r1: 1215.07 istek/sn  p50=6.14ms  p99=13.7ms  hata=0 | api PSI cpu=37.5% mem=0.0% io=15.9% | batch cpu=0.0% io=0.0MB/s mem=99MB
+== tekrar 3/5  io/noisy
+hazır: senaryo=io durum=noisy batch=MODE=io
+  r1: 263.90 istek/sn  p50=12.6ms  p99=708.07ms  hata=0 | api PSI cpu=14.8% mem=0.0% io=70.5% | batch cpu=30.8% io=38.1MB/s mem=125MB
+== tekrar 4/5  cpu/base
+hazır: senaryo=cpu durum=base batch=MODE=idle
+  r1: 1215.71 istek/sn  p50=6.13ms  p99=13.88ms  hata=0 | api PSI cpu=37.7% mem=0.0% io=15.6% | batch cpu=0.0% io=0.0MB/s mem=99MB
+== tekrar 4/5  cpu/noisy
+hazır: senaryo=cpu durum=noisy batch=MODE=cpu
+  r1: 779.71 istek/sn  p50=9.55ms  p99=24.32ms  hata=0 | api PSI cpu=54.6% mem=0.1% io=9.9% | batch cpu=293.4% io=0.0MB/s mem=129MB
+== tekrar 4/5  cpu/isolated
+hazır: senaryo=cpu durum=isolated batch=MODE=cpu
+  r1: 1033.01 istek/sn  p50=7.14ms  p99=19.95ms  hata=0 | api PSI cpu=38.9% mem=0.2% io=14.9% | batch cpu=220.4% io=0.0MB/s mem=129MB
+== tekrar 4/5  mem/base
+hazır: senaryo=mem durum=base batch=MODE=idle
+  r1: 1010.40 istek/sn  p50=7.25ms  p99=18.68ms  hata=0 | api PSI cpu=35.3% mem=0.1% io=17.9% | batch cpu=0.0% io=0.0MB/s mem=99MB
+== tekrar 4/5  mem/noisy
+hazır: senaryo=mem durum=noisy batch=MODE=mem
+  r1: 663.99 istek/sn  p50=10.88ms  p99=36.18ms  hata=0 | api PSI cpu=54.5% mem=0.0% io=13.9% | batch cpu=41.5% io=17.3MB/s mem=1734MB
+== tekrar 4/5  mem/isolated
+hazır: senaryo=mem durum=isolated batch=MODE=mem
+  r1: 920.50 istek/sn  p50=7.87ms  p99=23.17ms  hata=0 | api PSI cpu=44.1% mem=0.0% io=16.6% | batch cpu=53.2% io=8.3MB/s mem=415MB
+== tekrar 4/5  io/base
+hazır: senaryo=io durum=base batch=MODE=idle
+  r1: 1213.96 istek/sn  p50=6.12ms  p99=14.14ms  hata=0 | api PSI cpu=37.6% mem=0.0% io=15.8% | batch cpu=0.0% io=0.0MB/s mem=75MB
+== tekrar 4/5  io/noisy
+hazır: senaryo=io durum=noisy batch=MODE=io
+  r1: 269.21 istek/sn  p50=12.34ms  p99=719.61ms  hata=0 | api PSI cpu=14.6% mem=0.0% io=70.7% | batch cpu=30.4% io=36.6MB/s mem=129MB
+== tekrar 4/5  io/isolated
+hazır: senaryo=io durum=isolated batch=MODE=io
+  r1: 1185.26 istek/sn  p50=6.23ms  p99=15.02ms  hata=0 | api PSI cpu=38.7% mem=0.0% io=15.8% | batch cpu=8.9% io=10.9MB/s mem=129MB
+== tekrar 5/5  cpu/noisy
+hazır: senaryo=cpu durum=noisy batch=MODE=cpu
+  r1: 759.44 istek/sn  p50=9.83ms  p99=24.59ms  hata=0 | api PSI cpu=56.5% mem=0.0% io=11.2% | batch cpu=296.7% io=0.0MB/s mem=132MB
+== tekrar 5/5  cpu/isolated
+hazır: senaryo=cpu durum=isolated batch=MODE=cpu
+  r1: 1122.58 istek/sn  p50=6.6ms  p99=15.7ms  hata=0 | api PSI cpu=38.0% mem=0.1% io=13.3% | batch cpu=205.5% io=0.0MB/s mem=132MB
+== tekrar 5/5  cpu/base
+hazır: senaryo=cpu durum=base batch=MODE=idle
+  r1: 1213.82 istek/sn  p50=6.13ms  p99=14.02ms  hata=0 | api PSI cpu=37.7% mem=0.2% io=16.2% | batch cpu=0.0% io=0.0MB/s mem=103MB
+== tekrar 5/5  mem/noisy
+hazır: senaryo=mem durum=noisy batch=MODE=mem
+  r1: 796.44 istek/sn  p50=8.78ms  p99=50.22ms  hata=0 | api PSI cpu=52.2% mem=0.0% io=11.8% | batch cpu=51.7% io=22.4MB/s mem=1627MB
+== tekrar 5/5  mem/isolated
+hazır: senaryo=mem durum=isolated batch=MODE=mem
+  r1: 1222.00 istek/sn  p50=6.06ms  p99=14.62ms  hata=0 | api PSI cpu=38.8% mem=0.0% io=15.8% | batch cpu=11.5% io=0.2MB/s mem=418MB
+== tekrar 5/5  mem/base
+hazır: senaryo=mem durum=base batch=MODE=idle
+  r1: 1300.78 istek/sn  p50=5.73ms  p99=12.72ms  hata=0 | api PSI cpu=38.0% mem=0.0% io=15.5% | batch cpu=0.0% io=0.0MB/s mem=75MB
+== tekrar 5/5  io/noisy
+hazır: senaryo=io durum=noisy batch=MODE=io
+  r1: 343.59 istek/sn  p50=11.61ms  p99=644.02ms  hata=0 | api PSI cpu=19.2% mem=0.0% io=62.9% | batch cpu=39.6% io=53.1MB/s mem=130MB
+== tekrar 5/5  io/isolated
+hazır: senaryo=io durum=isolated batch=MODE=io
+  r1: 1265.90 istek/sn  p50=5.86ms  p99=13.7ms  hata=0 | api PSI cpu=38.9% mem=0.0% io=15.3% | batch cpu=7.8% io=10.9MB/s mem=130MB
+== tekrar 5/5  io/base
+hazır: senaryo=io durum=base batch=MODE=idle
+  r1: 1299.60 istek/sn  p50=5.73ms  p99=12.85ms  hata=0 | api PSI cpu=37.6% mem=0.1% io=15.4% | batch cpu=0.0% io=0.0MB/s mem=103MB
+== bitti: 74 dk

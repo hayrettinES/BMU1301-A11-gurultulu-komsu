@@ -1,0 +1,27 @@
+# /etc/containers/systemd/api.container  ->  systemd servisi: api.service
+# Kurban servis. Kubernetes karşılığı: Guaranteed (garantili pay, sert sınır)
+[Unit]
+Description=A11 api (kurban servis)
+Wants=cache.service
+After=cache.service
+
+[Container]
+ContainerName=api
+Image=localhost/a11-api:latest
+Network=a11.network
+PublishPort=8080:8080
+Environment=REDIS_ADDR=cache:6379 WORKING_SET_MB=256
+Volume=/var/lib/a11/api:/data:Z
+# Ayrı, ayrıcalıksız kullanıcı (nobody) + sertleştirme
+User=65534:65534
+NoNewPrivileges=true
+ReadOnly=true
+DropCapability=ALL
+
+[Service]
+Slice=a11-api.slice
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

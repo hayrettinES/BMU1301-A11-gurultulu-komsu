@@ -1,0 +1,13 @@
+Running 30s test @ http://192.168.101.5:8080/
+  2 threads and 8 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    10.46ms   31.41ms 464.61ms   98.58%
+    Req/Sec   565.92    130.44     1.36k    78.89%
+  Latency Distribution
+     50%    6.47ms
+     75%    8.55ms
+     90%   11.51ms
+     99%  143.32ms
+  33486 requests in 30.03s, 4.69MB read
+Requests/sec:   1114.97
+Transfer/sec:    159.98KB

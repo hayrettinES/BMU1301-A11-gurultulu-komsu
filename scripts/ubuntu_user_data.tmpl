@@ -1,0 +1,33 @@
+#cloud-config
+autoinstall:
+  version: 1
+  apt:
+    fallback: offline-install
+  locale: @@VBOX_INSERT_LOCALE@@
+  keyboard:
+    layout: tr
+  shutdown: reboot
+  storage:
+    layout:
+      name: direct
+    swap:
+      size: 1G
+  identity:
+    hostname: '@@VBOX_INSERT_HOSTNAME_WITHOUT_DOMAIN@@'
+    username: '@@VBOX_INSERT_USER_LOGIN@@'
+    realname: '@@VBOX_INSERT_USER_FULL_NAME@@'
+    password: '@@VBOX_INSERT_USER_PASSWORD_SHACRYPT512@@'
+  ssh:
+    install-server: true
+    allow-pw: true
+    authorized-keys:
+      - '__SSH_PUBKEY__'
+  user-data:
+    timezone: @@VBOX_INSERT_TIME_ZONE_UX@@
+    ntp:
+      enabled: true
+  late-commands:
+    - cp /cdrom/vboxpostinstall.sh /target/root/vboxpostinstall.sh
+    - chmod +x /target/root/vboxpostinstall.sh
+    - curtin in-target --target=/target -- /bin/bash /root/vboxpostinstall.sh --direct
+    - curtin in-target --target=/target -- sh -c 'echo "@@VBOX_INSERT_USER_LOGIN@@ ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/90-lab && chmod 440 /etc/sudoers.d/90-lab'

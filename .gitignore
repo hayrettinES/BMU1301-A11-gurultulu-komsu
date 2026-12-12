@@ -1,0 +1,15 @@
+# Yerel parola ve anahtar dosyaları: depoya ASLA girmez (scripts/create-vms.ps1 yerelde üretir)
+lab/
+
+# İşletim sistemi kalıpları ve VM diskleri (teslim kuralı: .iso, .vdi, .vmdk, .qcow2, .ova konmaz)
+Iso's/
+*.iso
+*.vdi
+*.vmdk
+*.qcow2
+*.ova
+
+# Teslim paketi ve derleme çıktıları
+teslim/
+*.zip
+__pycache__/

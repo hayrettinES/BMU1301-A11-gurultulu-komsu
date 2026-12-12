@@ -1,0 +1,115 @@
+2279  14:04:10.517448 futex(0xc000081960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+2277  14:04:10.517611 epoll_pwait(5<anon_inode:[eventpoll]> <unfinished ...>
+2276  14:04:10.517706 futex(0xc00003f960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+1528  14:04:10.518122 futex(0xc00003f160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+2281  14:04:10.518193 futex(0xc016df2160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+2280  14:04:10.518238 futex(0xc011eb6160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+2278  14:04:10.518259 futex(0xc000081160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+1529  14:04:10.518299 futex(0xc000080160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+1527  14:04:10.518334 futex(0xc00003e960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+1526  14:04:10.518377 restart_syscall(<... resuming interrupted futex ...> <unfinished ...>
+1523  14:04:10.518412 futex(0x94e758, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+2277  14:04:13.364211 <... epoll_pwait resumed>, [{events=EPOLLIN, data=0x7459c2473e000003}], 128, -1, NULL, 0) = 1 <2.846349>
+2277  14:04:13.364473 futex(0x94f860, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000063>
+2277  14:04:13.364604 accept4(7<socket:[17514]>, {sa_family=AF_INET6, sin6_port=htons(45090), sin6_flowinfo=htonl(0), inet_pton(AF_INET6, "::ffff:192.168.102.5", &sin6_addr), sin6_scope_id=0}, [112 => 28], SOCK_CLOEXEC|SOCK_NONBLOCK) = 8<socket:[33219]> <0.000068>
+1526  14:04:13.365058 <... restart_syscall resumed>) = 0 <2.846661>
+2277  14:04:13.365114 epoll_ctl(5<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 8<socket:[33219]>, {events=EPOLLIN|EPOLLOUT|EPOLLRDHUP|EPOLLET, data=0x7459c24735400005}) = 0 <0.000045>
+1526  14:04:13.365239 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+2277  14:04:13.365297 getsockname(8<socket:[33219]>, {sa_family=AF_INET6, sin6_port=htons(8080), sin6_flowinfo=htonl(0), inet_pton(AF_INET6, "::ffff:10.89.0.4", &sin6_addr), sin6_scope_id=0}, [112 => 28]) = 0 <0.000027>
+2277  14:04:13.365418 setsockopt(8<socket:[33219]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0 <0.000026>
+2277  14:04:13.365516 setsockopt(8<socket:[33219]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0 <0.000023>
+2277  14:04:13.365601 setsockopt(8<socket:[33219]>, SOL_TCP, TCP_KEEPIDLE, [15], 4) = 0 <0.000021>
+2277  14:04:13.365681 setsockopt(8<socket:[33219]>, SOL_TCP, TCP_KEEPINTVL, [15], 4) = 0 <0.000019>
+2277  14:04:13.365760 setsockopt(8<socket:[33219]>, SOL_TCP, TCP_KEEPCNT, [9], 4) = 0 <0.000036>
+2277  14:04:13.366310 futex(0xc00003f160, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+1526  14:04:13.366383 <... nanosleep resumed>, NULL) = 0 <0.001117>
+2277  14:04:13.366524 <... futex resumed>) = 1 <0.000172>
+1528  14:04:13.366757 <... futex resumed>) = 0 <2.848541>
+1526  14:04:13.366907 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+2277  14:04:13.366995 accept4(7<socket:[17514]> <unfinished ...>
+1528  14:04:13.367115 futex(0xc00003e960, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+2277  14:04:13.367202 <... accept4 resumed>, 0xc000069a34, [112], SOCK_CLOEXEC|SOCK_NONBLOCK) = -1 EAGAIN (Resource temporarily unavailable) <0.000150>
+1528  14:04:13.367529 <... futex resumed>) = 1 <0.000383>
+2277  14:04:13.367677 epoll_pwait(5<anon_inode:[eventpoll]> <unfinished ...>
+1528  14:04:13.368115 read(8<socket:[33219]> <unfinished ...>
+1527  14:04:13.368222 <... futex resumed>) = 0 <2.849868>
+1526  14:04:13.368273 <... nanosleep resumed>, NULL) = 0 <0.001315>
+2277  14:04:13.368323 <... epoll_pwait resumed>, [{events=EPOLLIN|EPOLLOUT, data=0x7459c24735400005}], 128, 0, NULL, 0) = 1 <0.000260>
+1528  14:04:13.368500 <... read resumed>, "GET / HTTP/1.1\r\nHost: 192.168.101.5:8080\r\nUser-Agent: curl/8.18."..., 4096) = 82 <0.000312>
+2277  14:04:13.369589 epoll_pwait(5<anon_inode:[eventpoll]> <unfinished ...>
+1528  14:04:13.369655 pread64(3</data/blob.dat> <unfinished ...>
+1527  14:04:13.369700 epoll_pwait(5<anon_inode:[eventpoll]> <unfinished ...>
+1526  14:04:13.369767 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+1527  14:04:13.370308 <... epoll_pwait resumed>, [], 128, 0, NULL, 0) = 0 <0.000560>
+1526  14:04:13.372472 <... nanosleep resumed>, NULL) = 0 <0.002649>
+1527  14:04:13.372563 futex(0xc016df2160, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+1526  14:04:13.373109 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+2281  14:04:13.373350 <... futex resumed>) = 0 <2.855134>
+1527  14:04:13.373404 <... futex resumed>) = 1 <0.000816>
+2281  14:04:13.373857 futex(0xc016df2160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+1527  14:04:13.373915 read(8<socket:[33219]> <unfinished ...>
+1526  14:04:13.374110 <... nanosleep resumed>, NULL) = 0 <0.000942>
+1528  14:04:13.374164 <... pread64 resumed>, "\0\7\16\25\34#*18?FMT[bipw~\205\214\223\232\241\250\257\266\275\304\313\322\331\340\347\356\365\374\3\n\21\30\37&-4;BIPW^elsz\201\210\217\226\235\244\253\262\271"..., 4096, 236232704) = 4096 <0.004470>
+1528  14:04:13.374259 write(6<anon_inode:[eventfd]>, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+1526  14:04:13.374411 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+2277  14:04:13.374484 <... epoll_pwait resumed>, [{events=EPOLLIN, data=0x96dd90}], 128, -1, NULL, 0) = 1 <0.004840>
+1528  14:04:13.374576 <... write resumed>) = 8 <0.000267>
+1527  14:04:13.374634 <... read resumed>, 0xc0000ada51, 1) = -1 EAGAIN (Resource temporarily unavailable) <0.000552>
+1528  14:04:13.374733 write(21<socket:[30732]>, "*2\r\n$4\r\nINCR\r\n$4\r\nhits\r\n", 24 <unfinished ...>
+1526  14:04:13.375203 <... nanosleep resumed>, NULL) = 0 <0.000757>
+2277  14:04:13.375270 read(6<anon_inode:[eventfd]> <unfinished ...>
+1528  14:04:13.375332 <... write resumed>) = 24 <0.000547>
+1527  14:04:13.375388 futex(0xc00003e960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+1528  14:04:13.375411 read(21<socket:[30732]> <unfinished ...>
+2277  14:04:13.375785 <... read resumed>, "\1\0\0\0\0\0\0\0", 8) = 8 <0.000475>
+1528  14:04:13.376089 <... read resumed>, ":2179683\r\n", 4096) = 10 <0.000357>
+1526  14:04:13.376186 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+2277  14:04:13.376341 epoll_pwait(5<anon_inode:[eventpoll]> <unfinished ...>
+1528  14:04:13.376420 write(4</data/requests.log>, "2026-12-11T11:04:13.368667113Z hit=2179683 sum=8a39d2ab m=0\n\0\0\0\0"..., 4096 <unfinished ...>
+2277  14:04:13.376575 <... epoll_pwait resumed>, [{events=EPOLLOUT, data=0x745a08e6e3080005}], 128, 0, NULL, 0) = 1 <0.000181>
+1528  14:04:13.376642 <... write resumed>) = 4096 <0.000167>
+2277  14:04:13.376746 epoll_pwait(5<anon_inode:[eventpoll]> <unfinished ...>
+1528  14:04:13.377143 write(8<socket:[33219]>, "HTTP/1.1 200 OK\r\nDate: Fri, 11 Dec 2026 11:04:13 GMT\r\nContent-Le"..., 148 <unfinished ...>
+1526  14:04:13.377368 <... nanosleep resumed>, NULL) = 0 <0.001149>
+1528  14:04:13.377818 <... write resumed>) = 148 <0.000599>
+1526  14:04:13.377918 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+1528  14:04:13.378280 futex(0xc00003e960, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000057>
+1528  14:04:13.378431 read(8<socket:[33219]>, 0xc0000f7000, 4096) = -1 EAGAIN (Resource temporarily unavailable) <0.000030>
+1527  14:04:13.378537 <... futex resumed>) = 0 <0.003131>
+1528  14:04:13.381630 futex(0xc00003f160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+1527  14:04:13.382066 futex(0xc00003e960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+1526  14:04:13.382115 <... nanosleep resumed>, NULL) = 0 <0.004150>
+2277  14:04:13.382168 <... epoll_pwait resumed>, [{events=EPOLLIN|EPOLLOUT|EPOLLRDHUP, data=0x7459c24735400005}], 128, 1997, NULL, 0) = 1 <0.005373>
+1526  14:04:13.382298 futex(0x94f860, FUTEX_WAIT_PRIVATE, 0, {tv_sec=1, tv_nsec=991978982} <unfinished ...>
+2277  14:04:13.382412 futex(0x94f860, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+1526  14:04:13.382457 <... futex resumed>) = -1 EAGAIN (Resource temporarily unavailable) <0.000128>
+2277  14:04:13.382646 <... futex resumed>) = 0 <0.000207>
+1526  14:04:13.382738 sched_yield( <unfinished ...>
+2277  14:04:13.383144 read(8<socket:[33219]> <unfinished ...>
+1526  14:04:13.383446 <... sched_yield resumed>) = 0 <0.000680>
+2277  14:04:13.383674 <... read resumed>, "", 4096) = 0 <0.000456>
+1526  14:04:13.383746 nanosleep({tv_sec=0, tv_nsec=20000}, NULL) = 0 <0.000559>
+2277  14:04:13.384553 epoll_ctl(5<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 8<socket:[33219]>, 0xc01049d934 <unfinished ...>
+1526  14:04:13.384658 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+2277  14:04:13.385254 <... epoll_ctl resumed>) = 0 <0.000617>
+1526  14:04:13.385430 <... nanosleep resumed>, NULL) = 0 <0.000736>
+2277  14:04:13.385618 close(8<socket:[33219]> <unfinished ...>
+1526  14:04:13.385704 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+2277  14:04:13.386594 <... close resumed>) = 0 <0.000912>
+1526  14:04:13.386662 <... nanosleep resumed>, NULL) = 0 <0.000920>
+2277  14:04:13.387113 epoll_pwait(5<anon_inode:[eventpoll]> <unfinished ...>
+1526  14:04:13.387200 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+2277  14:04:13.387338 <... epoll_pwait resumed>, [], 128, 0, NULL, 0) = 0 <0.000163>
+2277  14:04:13.387605 epoll_pwait(5<anon_inode:[eventpoll]> <unfinished ...>
+1526  14:04:13.388568 <... nanosleep resumed>, NULL) = 0 <0.001327>
+1526  14:04:13.388845 futex(0x94f860, FUTEX_WAIT_PRIVATE, 0, {tv_sec=1, tv_nsec=985500087}) = -1 ETIMEDOUT (Connection timed out) <1.989270>
+1526  14:04:15.378540 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+2277  14:04:15.379140 <... epoll_pwait resumed>, [], 128, 1986, NULL, 0) = 0 <1.991478>
+2277  14:04:15.379365 epoll_pwait(5<anon_inode:[eventpoll]> <unfinished ...>
+1526  14:04:15.379445 <... nanosleep resumed>, NULL) = 0 <0.000812>
+2277  14:04:15.379698 <... epoll_pwait resumed>, [], 128, 0, NULL, 0) = 0 <0.000276>
+1526  14:04:15.379746 nanosleep({tv_sec=0, tv_nsec=20000} <unfinished ...>
+2277  14:04:15.380089 epoll_pwait(5<anon_inode:[eventpoll]>, [], 128, 0, NULL, 0) = 0 <0.000188>
+1526  14:04:15.380358 <... nanosleep resumed>, NULL) = 0 <0.000565>
+2277  14:04:15.380529 epoll_pwait(5<anon_inode:[eventpoll]> <unfinished ...>
+1526  14:04:15.380692 futex(0x94f860, FUTEX_WAIT_PRIVATE, 0, {tv_sec=60, tv_nsec=0} <detached ...>

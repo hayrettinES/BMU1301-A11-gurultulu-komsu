@@ -1,0 +1,17 @@
+# /etc/systemd/system/a11-backup.service — a11-backup.timer tarafından tetiklenir
+[Unit]
+Description=A11 proje verisini Server2'ye yedekle
+Wants=network-online.target
+After=network-online.target cache.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/a11-backup
+# Sertleştirme: /usr, /boot, /etc salt okunur; ev dizinleri ve /tmp görünmez
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+# Yedek ölçümleri bozmasın: düşük CPU ve disk önceliği
+Nice=10
+IOSchedulingClass=idle

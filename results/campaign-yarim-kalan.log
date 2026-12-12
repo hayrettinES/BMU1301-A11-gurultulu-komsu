@@ -1,0 +1,9 @@
+== ısınma (kaydedilmez)
+== tekrar 1/5  cpu/base
+hazır: senaryo=cpu durum=base batch=MODE=idle
+  r1: 1133.66 istek/sn  p50=6.31ms  p99=28.92ms  hata=0 | api PSI cpu=34.8% mem=0.0% io=18.2% | batch cpu=0.0% io=0.0MB/s mem=42MB
+== tekrar 1/5  cpu/noisy
+hazır: senaryo=cpu durum=noisy batch=MODE=cpu
+  r1: 715.10 istek/sn  p50=10.02ms  p99=37.25ms  hata=0 | api PSI cpu=51.9% mem=0.0% io=13.2% | batch cpu=301.1% io=0.0MB/s mem=72MB
+== tekrar 1/5  cpu/isolated
+hazır: senaryo=cpu durum=isolated batch=MODE=cpu

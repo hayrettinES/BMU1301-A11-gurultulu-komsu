@@ -1,0 +1,7 @@
+# /etc/systemd/system/a11-batch.slice
+[Unit]
+Description=A11 batch dilimi (BestEffort)
+
+[Slice]
+# Kasitli olarak sinirsiz: izolasyonsuz durum. Deneyde izolasyon
+# 'systemctl set-property --runtime' ile gecici verilir.

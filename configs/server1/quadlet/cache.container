@@ -1,0 +1,22 @@
+# /etc/containers/systemd/cache.container  ->  cache.service
+# Redis: api'nin arka ucu. Kubernetes karşılığı: Burstable
+[Unit]
+Description=A11 cache (Redis)
+
+[Container]
+ContainerName=cache
+Image=docker.io/library/redis:7-alpine
+Network=a11.network
+Exec=redis-server --save 60 1 --dir /data --appendonly no
+Volume=/var/lib/a11/cache:/data:Z
+User=999:999
+NoNewPrivileges=true
+DropCapability=ALL
+
+[Service]
+Slice=a11-cache.slice
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

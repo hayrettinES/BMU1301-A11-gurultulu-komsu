@@ -1,0 +1,13 @@
+# Router ağ yapılandırması (/etc/netplan/01-lab.yaml)
+network:
+  version: 2
+  ethernets:
+    enp0s3:                      # İnternet bacağı: VirtualBox NAT (DHCP)
+      dhcp4: true
+      dhcp6: false
+    enp0s8:                      # LAN1: Server1, Server2
+      addresses: [192.168.101.251/24]
+    enp0s9:                      # LAN2: Client1, Client2
+      addresses: [192.168.102.251/24]
+    enp0s10:                     # Yönetim: laptop -> VM (host-only), topolojinin parçası değil
+      addresses: [192.168.56.10/24]

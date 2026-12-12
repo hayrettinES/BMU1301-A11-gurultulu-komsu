@@ -1,0 +1,8 @@
+# batch imajı: "gece rapor işi" kılığındaki gürültülü komşu.
+# MODE=idle|cpu|mem|io ile hangi kaynağı sömüreceği seçilir.
+FROM docker.io/library/ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends stress-ng && rm -rf /var/lib/apt/lists/*
+COPY run.sh /usr/local/bin/run.sh
+RUN chmod +x /usr/local/bin/run.sh
+VOLUME /scratch
+ENTRYPOINT ["/usr/local/bin/run.sh"]

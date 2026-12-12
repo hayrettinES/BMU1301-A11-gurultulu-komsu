@@ -1,0 +1,26 @@
+﻿
+== A�Y ayar��
+InterfaceAlias IPAddress     PrefixLength
+-------------- ---------     ------------
+Ethernet       192.168.102.6           24
+== Yol: Client2 -> Router -> Server1
+Tracing route to 192.168.101.5 over a maximum of 4 hops
+  1     1 ms     1 ms    <1 ms  192.168.102.251 
+  2     2 ms     1 ms     1 ms  192.168.101.5 
+Trace complete.
+== Ping (20 paket)
+Ping statistics for 192.168.101.5:
+    Packets: Sent = 20, Received = 20, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 7ms, Average = 1ms
+== Tek istek
+ok hit=2185448 took=7.409112ms
+== Engellenmesi gereken: Server1 SSH :22
+  Server1:22 -> KAPALI (beklenen)
+== YǬk testi: 8 ba�Ylant��, 30 sn
+istek=19684 istek/sn=656,1 p50=11,58ms p90=17,07ms p99=34,98ms max=454,95ms hata=0
+
+
+cpu/base: istek=17507 istek/sn=583,6 p50=12,54ms p90=18,82ms p99=31,40ms max=417,67ms hata=0
+cpu/noisy: istek=17155 istek/sn=571,8 p50=12,82ms p90=18,94ms p99=39,51ms max=392,53ms hata=0
+cpu/isolated: istek=19244 istek/sn=641,5 p50=11,16ms p90=16,99ms p99=33,03ms max=472,50ms hata=0

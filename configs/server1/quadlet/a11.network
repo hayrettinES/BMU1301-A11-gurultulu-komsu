@@ -1,0 +1,5 @@
+# /etc/containers/systemd/a11.network
+# Üç konteynerin ortak köprü ağı; konteynerler birbirine isimle ulaşır (api -> cache)
+[Network]
+NetworkName=a11
+Subnet=10.89.0.0/24

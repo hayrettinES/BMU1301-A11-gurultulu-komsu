@@ -1,0 +1,12 @@
+# /etc/systemd/system/a11-backup.timer — her gece 03:00'te yedek
+[Unit]
+Description=A11 gece yedeği (03:00)
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+# Makine 03:00'te kapalıysa açılınca kaçırılan yedeği al
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target
