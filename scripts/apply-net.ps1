@@ -28,5 +28,12 @@ sudo systemctl poweroff
 # 2) Kapanmasını bekle, NAT kablosunu çek, asıl CPU/RAM'i ver, aç
 for ($i = 0; $i -lt 180 -and ((& $VB list runningvms) -match "`"$Vm`""); $i++) { Start-Sleep 2 }
 & $VB modifyvm $Vm --cable-connected1 off --cpus $Final.Cpus --memory $Final.Ram
+
+# Server1: sanal diski bulut diski gibi 50 MB/s ile sınırla (disk komşusu deneyinin koşulu)
+if ($Vm -eq 'Server1') {
+    if (-not ((& $VB bandwidthctl Server1 list) -match 'Disk50')) { & $VB bandwidthctl Server1 add Disk50 --type disk --limit 50M }
+    $vdi = ((& $VB showvminfo Server1 --machinereadable | Select-String '^"SATA-0-0"=').Line -split '"')[3]
+    & $VB storageattach Server1 --storagectl SATA --port 0 --device 0 --type hdd --medium $vdi --bandwidthgroup Disk50
+}
 & $VB startvm $Vm --type headless
 Write-Host "$Vm açılıyor; yönetim adresi $($Final.Mgmt)"

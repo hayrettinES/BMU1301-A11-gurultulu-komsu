@@ -428,13 +428,12 @@ KAYNAKLAR = ''.join(P(f'[{i}] {k}', jc='left', after=80, ind='<w:ind w:left="454
 KURULUM = (
     P('Gereken: Windows 10/11, VirtualBox 7.2+, Git Bash, Python 3, ~10 GB boş RAM, Ubuntu Server 26.04 ve Windows 11 ISO\'ları '
       '(proje kökünde `Iso\'s/`). Windows\'ta Bellek Bütünlüğü/VBS kapalı olmalı: VirtualBox günlüğünde `HM: Using VT-x` görülmelidir. '
-      'Adımların ayrıntısı depodaki README.md\'dedir:')
+      'Dört adımın her biri tek komuttur ve tekrar çalıştırılabilir (ayrıntı: depodaki README.md):')
     + numbered([
         'Linux VM\'leri: `.\\scripts\\create-vms.ps1 -Only Router` (Server1, Client1, Server2 için de); SSH anahtarı ve VM parolası yerelde üretilir.',
-        'Router: `configs/router/` (netplan, sysctl, `nftables.conf`, `a11-netem.sh`); diğerleri: `.\\scripts\\apply-net.ps1 -Vm Server1`.',
-        'Server1 diskini 50 MB/s ile sınırla (`VBoxManage bandwidthctl Server1 add Disk50 --type disk --limit 50M`).',
-        'Server1: depoyu `/opt/a11`\'e kopyala, `bash /opt/a11/scripts/install-server1.sh`; yedek birimleri `configs/server1/backup/`.',
-        'Client1: `sudo apt install wrk`; her Linux VM: `sudo bash scripts/harden.sh <rol>`; Client2: `.\\scripts\\create-client2.ps1`.',
+        'Topolojiye bağlama: `.\\scripts\\apply-net.ps1 -Vm Server1` (Server2, Client1 için de); Server1\'in diskini 50 MB/s ile sınırlar.',
+        'Bütün yazılım: `bash scripts/deploy.sh` (~2 dk): Router, Server1 servisleri, gece yedeği ve Server2, Client1, sertleştirme, uçtan uca kontrol.',
+        'Client2 (isteğe bağlı): `.\\scripts\\create-client2.ps1`, ardından VM içinde IP 192.168.102.6/24, ağ geçidi 192.168.102.251.',
     ])
     + P('Ölçümleri yeniden üretmek (Git Bash, Router + Server1 + Client1 açık):', keep=True)
     + code_block(['bash scripts/campaign.sh 5 30      # 45 ölçüm, ~75 dk -> results/runs.csv',
@@ -490,6 +489,7 @@ for k in range(7):
 for e in evid:
     t = fill(t, '[ör. Bölüm 4, Tablo 1]', e)
 B[20] = t
+B[22] = B[22].replace('……………………………    ', 'Hayrettin Efe AKPOLAT    ', 1)   # beyan: ad (imza ve tarih öğrencide)
 
 anahtar = fill(B[28], '[3–5 kelime]', 'cgroup v2, gürültülü komşu, p99 gecikme, konteyner izolasyonu, PSI')
 NEW = {

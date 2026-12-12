@@ -66,34 +66,38 @@ LAN1 ve LAN2 VirtualBox iç ağlarıdır. Laptoptan yönetim erişimi ayrı bir 
 > üzerinden (NEM) çok yavaş çalışır ve ölçümler anlamsızlaşır. VirtualBox log'unda
 > `HM: Using VT-x` görülmelidir; `fall back to NEM` görülüyorsa bu ikisi kapatılmalıdır.
 
-1. **Linux VM'leri kur** (PowerShell, proje kökünde; SSH anahtarı ve VM parolası ilk çalıştırmada
-   `~/.ssh/a11_lab` ve `lab/` altında yerelde üretilir):
+Dört adım; her biri tek komut, tekrar çalıştırmak güvenlidir.
+
+1. **Linux VM'leri kur** (PowerShell, proje kökünde, her biri ~10–15 dk; VirtualBox otomatik
+   kurulumu, kullanıcı `lab`. SSH anahtarı ve VM parolası ilk çalıştırmada `~/.ssh/a11_lab` ve
+   `lab/` altında yerelde üretilir, depoya girmez):
    ```powershell
    .\scripts\create-vms.ps1 -Only Router
    .\scripts\create-vms.ps1 -Only Server1
    .\scripts\create-vms.ps1 -Only Client1
    .\scripts\create-vms.ps1 -Only Server2
    ```
-2. **Router:** `configs/router/01-lab.yaml` → `/etc/netplan/`, `90-router.conf` → `/etc/sysctl.d/`,
-   `nftables.conf` → `/etc/nftables.conf` (`systemctl enable --now nftables`), `a11-netem.sh` →
-   `/usr/local/bin/a11-netem`.
-3. **Diğer VM'lerin ağı** (kurulum NAT kartını çeker, son CPU/RAM'i verir):
+2. **Sunucu ve istemcileri topolojiye bağla** (her VM kurulumu bitince; netplan'ı kurar, kurulum
+   NAT kartının kablosunu çeker, son CPU/RAM'i verir; Server1'in diskini 50 MB/s ile sınırlar):
    ```powershell
-   .\scripts\apply-net.ps1 -Vm Server1   # Server2, Client1 için de
+   .\scripts\apply-net.ps1 -Vm Server1
+   .\scripts\apply-net.ps1 -Vm Server2
+   .\scripts\apply-net.ps1 -Vm Client1
    ```
-4. **Server1'in diskini 50 MB/s ile sınırla** (VM kapalıyken):
-   ```powershell
-   VBoxManage bandwidthctl Server1 add Disk50 --type disk --limit 50M
-   VBoxManage storageattach Server1 --storagectl SATA --port 0 --device 0 --type hdd --medium <Server1.vdi> --bandwidthgroup Disk50
+3. **Bütün yazılımı kur** (Git Bash, ~2 dk): Router (ağ, NAT, nftables DROP, `a11-netem`) →
+   Server1 (Podman, imajlar, dilimler, Quadlet, `a11ctl`) → gece yedeği (Server1 anahtarı, Server2'de
+   `rrsync` ile kısıtlı `a11backup`, timer, ilk yedek) → Client1 (`wrk`) → dört VM'de sertleştirme →
+   uçtan uca istek kontrolü:
+   ```bash
+   bash scripts/deploy.sh
    ```
-5. **Server1 servisleri:** depoyu `/opt/a11`'e kopyala ve `bash /opt/a11/scripts/install-server1.sh`
-   (Podman, imajlar, dilimler, Quadlet, `a11ctl`). Yedek için `configs/server1/backup/` dosyaları
-   `/usr/local/bin` ve `/etc/systemd/system` altına, Server2'de `rrsync` ile kısıtlı `a11backup`
-   kullanıcısı (`PLAN.md` → Yedekleme).
-6. **Client1:** `sudo apt install wrk`.
-7. **Sertleştirme** (her Linux VM'de): `sudo bash scripts/harden.sh <router|server1|server2|client1>`.
-8. **Client2 (Windows):** `.\scripts\create-client2.ps1`, ardından VM içinde yönetici PowerShell'de
-   `192.168.102.6/24`, ağ geçidi `192.168.102.251`.
+   (Ayrı ayrı: `setup-router.sh`, `install-server1.sh`, `setup-backup.sh key|install`,
+   `setup-server2.sh`, `harden.sh <rol>`.)
+4. **Client2 (Windows, isteğe bağlı):** `.\scripts\create-client2.ps1`, ardından VM içinde yönetici
+   PowerShell'de `192.168.102.6/24`, ağ geçidi `192.168.102.251`; test: `scripts/win-client-test.ps1`.
+
+Kontrol: `bash scripts/fw-test.sh` (Client1'de) 9/9 vermeli; `bash scripts/experiment.sh io noisy 1 15`
+p99'u yüzlerce ms'ye çıkarmalı.
 
 ### Ölçümleri yeniden üretmek (Git Bash, Router + Server1 + Client1 açık)
 
