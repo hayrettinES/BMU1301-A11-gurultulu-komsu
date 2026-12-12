@@ -1,0 +1,3 @@
+# Linux betikleri ve yapılandırmalar LF kalmalı (Windows klonunda CRLF olursa bash/systemd bozulur)
+* text=auto eol=lf
+*.ps1 text eol=crlf
