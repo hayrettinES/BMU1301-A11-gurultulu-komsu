@@ -3,7 +3,7 @@
   python scripts/make-submission.py
 
 BMU1301_24080410304.zip
- ├─ 1-Kod/    git HEAD'in kopyası (lab/, Iso's/ ve VM diskleri depoda yoktur) + BENIOKU.md
+ ├─ 1-Kod/    git HEAD'in kopyası (README.md = BENIOKU; lab/, Iso's/ ve VM diskleri depoda yoktur)
  ├─ 2-Rapor/  BMU1301_24080410304_A11-Gurultulu-Komsu.pdf
  └─ 3-Sunum/  BMU1301_24080410304_A11-Sunum.pptx (+ aynı sunumun PDF'i)
 """
@@ -39,8 +39,6 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             if m.isfile():
                 data = t.extractfile(m).read()
                 z.writestr(f'1-Kod/{m.name}', data)
-                if m.name == 'README.md':
-                    z.writestr('1-Kod/BENIOKU.md', data)
     z.write(RAPOR, f'2-Rapor/{RAPOR.name}')
     for f in SUNUM:
         z.write(f, f'3-Sunum/{f.name}')
@@ -60,7 +58,7 @@ size_mb = OUT.stat().st_size / 1048576
 kontroller = [
     ('Üç klasör: 1-Kod, 2-Rapor, 3-Sunum', tops == ['1-Kod', '2-Rapor', '3-Sunum']),
     ('Zip bütünlüğü (CRC)', bad is None),
-    ('BENIOKU.md ve README.md var', '1-Kod/BENIOKU.md' in names and '1-Kod/README.md' in names),
+    ('README.md (BENIOKU) ve requirements.txt var', '1-Kod/README.md' in names and '1-Kod/requirements.txt' in names),
     ('Rapor PDF ve adı kurala uygun', pdf_ok and re.fullmatch(rf'BMU1301_{NO}_.+\.pdf', RAPOR.name) is not None),
     ('Sunum .pptx açılabilir', pptx_ok),
     ('VM diski / kalıp / parola dosyası yok', not yasak),

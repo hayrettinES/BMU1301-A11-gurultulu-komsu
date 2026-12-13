@@ -165,8 +165,8 @@ $s = NewSlide $NAVY
 T $s 'Canlı demo: komşuyu sal, sonra dizginle' 48 34 864 50 30 $WHITE $HEAD $true 1 'Baslik' | Out-Null
 $steps = @(
     @('Sessiz', 'sudo a11ctl prepare io base', 'p99 ≈ 15–20 ms'),
-    @('Komşu diski boğar', 'sudo a11ctl prepare io noisy', 'p99 ≈ 500–700 ms'),
-    @('io.max ile dizginle', 'sudo a11ctl prepare io isolated', 'p99 ≈ 15–20 ms'),
+    @('Komşu diski boğar', 'sudo a11ctl prepare io noisy', 'p99 ≈ 0,5–1 sn'),
+    @('io.max ile dizginle', 'sudo a11ctl prepare io isolated', 'p99 ≈ 15–30 ms'),
     @('Çekirdeğe sor', 'head -1 .../a11-api.slice/io.pressure', 'avg10 ↑ sonra ↓')
 )
 for ($i = 0; $i -lt 4; $i++) {
@@ -176,9 +176,9 @@ for ($i = 0; $i -lt 4; $i++) {
     T $s $steps[$i][1] 112 ($y + 32) 470 20 14 $ICE 'Consolas' | Out-Null
     T $s $steps[$i][2] 640 ($y + 12) 272 30 22 @($TEAL, $CORAL, $TEAL, $ICE)[$i] $HEAD $true 3 | Out-Null
 }
-T $s 'Her adımda Client1: wrk -t2 -c8 -d10s --latency http://192.168.101.5:8080/   ·   Kırılma testi VM anlık görüntüsü üzerinde' 48 438 864 40 14 $ICE | Out-Null
+T $s 'Tek komut: bash scripts/demo.sh  (her adımda Client1''den 10 sn wrk)   ·   Kırılma testi VM anlık görüntüsü üzerinde' 48 438 864 40 14 $ICE | Out-Null
 T $s 'github.com/hayrettinES/BMU1301-A11-gurultulu-komsu' 48 488 864 22 14 $WHITE $BODY $true | Out-Null
-Notes $s "(80 sn demo) Client1'de wrk açık. Önce komşu sessizken p99 15-20 ms. Sonra a11ctl ile disk komşusunu başlatıyorum: p99 500-700 ms'ye çıkıyor (prova: 21 -> 493 -> 22 ms). Ardından io.max ile komşuyu 10 MB/s'ye sınırlıyorum: p99 tekrar 15-20 ms'ye iniyor. Her adımdan sonra api diliminin io.pressure dosyasındaki 'some avg10' değerini okuyorum: son 10 saniyede api'nin diski beklediği yüzde; provada yaklaşık 14 -> 28 -> 16. Kalan 3 dakika kırılma testi ve sorular; anlık görüntü hazır."
+Notes $s "(80 sn demo) Client1'de wrk açık. Önce komşu sessizken p99 15-20 ms. Sonra a11ctl ile disk komşusunu başlatıyorum: p99 yarım ile 1 saniye arasına çıkıyor (provalar: 21 -> 493 -> 22 ms ve 18 -> 1000 -> 28 ms). Ardından io.max ile komşuyu 10 MB/s'ye sınırlıyorum: p99 tekrar 15-30 ms'ye iniyor. Her adımdan sonra api diliminin io.pressure dosyasındaki 'some avg10' değerini okuyorum: son 10 saniyede api'nin diski beklediği yüzde; provada yaklaşık 9 -> 56 -> 16. Kalan 3 dakika kırılma testi ve sorular; anlık görüntü hazır."
 
 $pres.SaveAs($Out)
 $pdf = [IO.Path]::ChangeExtension($Out, '.pdf'); $pres.SaveAs($pdf, 32)

@@ -99,6 +99,16 @@ Dört adım; her biri tek komut, tekrar çalıştırmak güvenlidir.
 Kontrol: `bash scripts/fw-test.sh` (Client1'de) 9/9 vermeli; `bash scripts/experiment.sh io noisy 1 15`
 p99'u yüzlerce ms'ye çıkarmalı.
 
+### Canlı demo (~1,5 dk, Router + Server1 + Client1 açık)
+
+```bash
+bash scripts/demo.sh          # her adımdan sonra Enter bekler; DEMO_AUTO=1 ile beklemeden
+```
+
+Disk komşusu: sessiz → komşu diski boğuyor → `io.max` ile dizginlendi; her adımda Client1'den
+10 sn `wrk` ve api'nin `io.pressure` değeri. Prova: p99 18 ms → 1,0 s → 28 ms, diski bekleme
+%9 → %56 → %16.
+
 ### Ölçümleri yeniden üretmek (Git Bash, Router + Server1 + Client1 açık)
 
 ```bash

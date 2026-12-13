@@ -48,9 +48,9 @@ prepare() {
     local scn=$1 state=$2
     reset_isolation
     # Ölçümler bağımsız olsun: önceki bellek deneyinin swap'a attığı page'leri
-    # (api'ninkiler dahil) komşu susturulduktan sonra RAM'e geri getir
-    set_mode idle
+    # (api'ninkiler dahil) komşu susturulduktan sonra RAM'e geri getir (yalnız swap doluysa)
     if [ "$(awk '/SwapTotal/{t=$2} /SwapFree/{f=$2} END{print t-f}' /proc/meminfo)" -gt 0 ]; then
+        set_mode idle
         swapoff -a && swapon -a
     fi
     if [ "$state" = isolated ]; then isolate "$scn"; fi

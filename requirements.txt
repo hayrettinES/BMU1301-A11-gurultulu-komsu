@@ -1,0 +1,12 @@
+# Python bağımlılıkları (laptop): YOK
+# scripts/analyze.py, scripts/build-report.py ve scripts/make-submission.py yalnız Python 3.10+
+# standart kütüphanesini kullanır; `pip install -r requirements.txt` hiçbir şey kurmaz.
+#
+# Python dışı gereksinimler (pip ile kurulmaz):
+#   Laptop (Windows 10/11): VirtualBox 7.2+, Git for Windows (Git Bash, ssh, scp),
+#                           Microsoft Word ve PowerPoint (yalnız rapor/sunum üretmek için)
+#   Router  (Ubuntu 26.04): nftables, iproute2 (tc netem)                    — varsayılan kurulumda var
+#   Server1 (Ubuntu 26.04): podman, strace, sysstat, jq                      — install-server1.sh kurar
+#   Server2 (Ubuntu 26.04): rsync (rrsync dahil)                             — setup-server2.sh kurar
+#   Client1 (Ubuntu 26.04): wrk                                              — deploy.sh kurar
+#   Konteyner imajları: golang:1.24, alpine:3.21, ubuntu:24.04 (+ stress-ng), redis:7-alpine

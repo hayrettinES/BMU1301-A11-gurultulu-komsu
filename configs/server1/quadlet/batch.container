@@ -13,6 +13,8 @@ Volume=/var/lib/a11/scratch:/scratch:Z
 User=65534:65534
 NoNewPrivileges=true
 DropCapability=ALL
+# Boştayken PID 1 olan "sleep infinity" SIGTERM'i yok sayar; varsayılan 10 sn yerine 1 sn sonra SIGKILL
+StopTimeout=1
 
 [Service]
 Slice=a11-batch.slice
